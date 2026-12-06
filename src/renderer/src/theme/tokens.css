@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+  --app-bg: #15171c;
+  --app-panel: #1c1f26;
+  --app-text: #e8eaef;
+  --app-line: #2f3541;
+  --app-muted: #9aa3b2;
+  --app-canvas: #0e1014;
+  --app-dashed: #5b6475;
+  --app-accent-soft: color-mix(in srgb, #2457d6 24%, #1c1f26);
+  --app-accent-text: color-mix(in srgb, #2457d6 45%, white);
+  --app-danger: #ff8a80;
+  --app-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  --popover-bg: var(--app-panel);
+  --popover-border-color: var(--app-line);
+}
+
+:root[data-mantine-color-scheme='light'] {
+  color-scheme: light;
+  --app-bg: #f3f4f6;
+  --app-panel: #ffffff;
+  --app-text: #171a21;
+  --app-line: #dfe2e8;
+  --app-muted: #586172;
+  --app-canvas: #e4e7ec;
+  --app-dashed: #aab1bd;
+  --app-accent-soft: color-mix(in srgb, #2457d6 12%, white);
+  --app-accent-text: #2457d6;
+  --app-danger: #a3261d;
+  --app-shadow: 0 8px 28px rgba(23, 26, 33, 0.16);
+}
+
+html {
+  background: var(--app-bg);
+}
+
+.mantine-AppShell-header,
+.mantine-AppShell-navbar,
+.mantine-AppShell-aside {
+  background: var(--app-panel);
+  border-color: var(--app-line);
+}
+
+html:root[data-mantine-color-scheme] {
+  --mantine-color-dimmed: var(--app-muted);
+  --mantine-color-placeholder: var(--app-muted);
+  --mantine-color-disabled-color: var(--app-muted);
+}
