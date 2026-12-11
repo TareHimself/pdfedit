@@ -20,9 +20,13 @@ export async function launchDesktop(options: { userDataDir?: string; args?: stri
   const env = { ...process.env } as Record<string, string>
   delete env['ELECTRON_RUN_AS_NODE']
 
+  const packagedExecutable = process.env['PDFEDIT_E2E_EXECUTABLE']
+  const appArgs = packagedExecutable ? [] : ['.']
+
   async function start(): Promise<void> {
     harness.electron = await electron.launch({
-      args: ['.', `--user-data-dir=${userDataDir}`, ...(options.args ?? [])],
+      executablePath: packagedExecutable,
+      args: [...appArgs, `--user-data-dir=${userDataDir}`, ...(options.args ?? [])],
       env
     })
     const page = await harness.electron.firstWindow()
