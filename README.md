@@ -26,6 +26,9 @@ pnpm dev:web    # web
 | `pnpm test` | Runs the unit tests |
 | `pnpm e2e` | Builds and tests web and desktop (run `pnpm exec playwright install chromium` first) |
 | `pnpm build` | Builds desktop and web into `out/` |
+| `pnpm dist:win` | Builds the Windows installer into `release/` |
+
+To run the desktop e2e tests against the packaged app, set `PDFEDIT_E2E_EXECUTABLE` to `release/win-unpacked/PDF Editor.exe`.
 
 The desktop system font test needs Arial.
 

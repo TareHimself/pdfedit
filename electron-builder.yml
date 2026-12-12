@@ -1,0 +1,27 @@
+appId: dev.oyintare.pdfedit
+productName: PDF Editor
+directories:
+  output: release
+files:
+  - out/main/**
+  - out/preload/**
+  - out/renderer/**
+  - package.json
+extraResources:
+  - from: src/renderer/src/features/fonts/files
+    to: licenses
+    filter: ['OFL-*.txt']
+  - from: LICENSE
+    to: licenses/LICENSE.txt
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+fileAssociations:
+  - ext: pdf
+    name: PDF Document
+    role: Editor
+publish: null
